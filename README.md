@@ -34,23 +34,16 @@ Manual runs with a version input will force-sync that tag even if it already exi
 
 Note: Github seems to disable workflows if repository is inactive for 60 days
 
-## Adding a New GAR Target
-
-1. Add WIF secrets to the repo:
-   - `GCP_WORKLOAD_IDENTITY_PROVIDER_<ENV>` — Workload Identity Provider resource name
-   - `GCP_SERVICE_ACCOUNT_EMAIL_<ENV>` — Service account email with GAR write access
-2. Add a new entry to the `matrix.include` list in `.github/workflows/sync-images.yml`
-
 ## Adding a New Image
 
 Add the Docker Hub image path (e.g., `taskcluster/new-image`) to the `SOURCE_IMAGES` env var in `.github/workflows/sync-images.yml`.
 
-## Required Secrets
+## Secrets and variables
 
-| Secret | Description | Required |
-|--------|-------------|----------|
-| `GCP_WORKLOAD_IDENTITY_PROVIDER_PROD` | WIF provider for prod GAR | Yes |
-| `GCP_SERVICE_ACCOUNT_EMAIL_PROD` | Service account for prod GAR | Yes |
+| Name | Description | Required |
+|------|-------------|----------|
+| `GAR_SERVICE_ACCOUNT_EMAIL` | GCP service account to impersonate | Required |
+| `GCPV2_GITHUB_WORKLOAD_IDENTITY_PROVIDER` | GCP workload identity provider | Required |
 | `DOCKERHUB_USERNAME` | Docker Hub username (avoids rate limits) | Optional |
 | `DOCKERHUB_TOKEN` | Docker Hub access token | Optional |
 
